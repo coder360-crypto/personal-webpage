@@ -88,6 +88,24 @@
     }
 })();
 
+// --- Interactive demos: swap the still image for the live viewer on click ---
+(function () {
+    'use strict';
+
+    document.querySelectorAll('[data-demo]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return; // let new-tab clicks through
+            event.preventDefault();
+            const frame = document.createElement('iframe');
+            frame.className = 'demo__frame';
+            frame.title = link.dataset.demo;
+            frame.src = link.href;
+            link.replaceWith(frame);
+            frame.focus();
+        });
+    });
+})();
+
 // --- Poyo: stands still, walks to wherever you click ---
 (function () {
     'use strict';
